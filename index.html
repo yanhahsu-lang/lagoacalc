@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LagoaCalc — Revestimento de lagoas</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#183630;--muted:#61736d;--green:#176b56;--dark:#103f35;--line:#dbe5df;--paper:#f4f7f3;--white:#fff;--soft:#e5f1e8;--accent:#bce9a8;--shadow:0 3px 12px #173d2c08}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
+button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #65a88d;outline-offset:2px}
+svg{display:block}.icon{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{background:var(--dark);color:#e9f6eb;padding:30px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 35px}.brandmark{width:42px;height:42px;background:var(--accent);color:var(--dark);border-radius:13px;display:grid;place-items:center}.brandmark svg{width:28px;height:28px}.brandname{font-weight:760;letter-spacing:-1px;font-size:23px;line-height:1.1}.brand small{color:#b5cfc0;font-size:11px;letter-spacing:.05em}
+.navlabel{padding:0 12px;margin:0 0 9px;color:#9fbcad;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+nav{display:grid;gap:5px}.navbtn{border:0;background:transparent;color:#d5e8db;border-radius:10px;display:flex;align-items:center;gap:12px;text-align:left;padding:12px;font-weight:560}.navbtn:hover{background:#ffffff12}.navbtn.active{background:#c1e9ad;color:#163d2c;font-weight:700}
+.sidefoot{margin-top:auto;padding:17px 10px 0;border-top:1px solid #ffffff25;color:#b9d2c1;font-size:12px}.sidefoot strong{color:#e7f5e9;display:block;margin-bottom:3px}
+main{min-width:0;padding:0 38px 44px}.inner{max-width:1370px;margin:auto}
+.topbar{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);margin-bottom:25px}.crumb{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px}.crumb strong{color:var(--ink);font-weight:650}.crumb .icon{width:16px;height:16px}
+.local{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}.dot{width:8px;height:8px;background:#44926d;border-radius:50%}
+.hero{position:relative;overflow:hidden;display:flex;align-items:center;min-height:196px;border:1px solid #cfe3d3;border-radius:20px;background:linear-gradient(115deg,#e3f2e5 0%,#eaf4e8 55%,#d4e9d8 100%);margin-bottom:24px}
+.hero-copy{padding:26px 30px;position:relative;z-index:1;max-width:59%}.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#28634a;font-size:10px;letter-spacing:.13em;font-weight:760;text-transform:uppercase}.eyebrow .icon{width:15px;height:15px}
+h1{font-size:clamp(28px,3.1vw,45px);line-height:1.1;letter-spacing:-.055em;margin:8px 0 8px;font-weight:760} .hero p{margin:0;color:#426555;font-size:15px;max-width:520px}
+.hero-art{position:absolute;right:0;top:0;width:43%;height:100%;min-width:250px}.hero-art svg{width:100%;height:100%}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);gap:22px;align-items:start}
+.stack{display:grid;gap:18px}.card{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:23px}
+.cardhead{display:flex;align-items:center;gap:12px;margin-bottom:20px}.step{width:36px;height:36px;border-radius:11px;background:var(--soft);color:var(--green);font-size:13px;font-weight:750;display:grid;place-items:center;flex-shrink:0}
+h2,h3,p{margin-top:0}h2{font-size:20px;line-height:1.25;letter-spacing:-.035em;margin:0;font-weight:740}h3{font-size:16px;line-height:1.3;letter-spacing:-.02em;margin:0;font-weight:700}.sub{color:var(--muted);font-size:12px;margin:3px 0 0}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 12px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.full{grid-column:1/-1}.half{grid-column:span 2}
+label,.label{font-size:13px;font-weight:650;color:#304b40}.inputwrap{display:flex;align-items:center;position:relative}.inputwrap input{padding-right:42px}.unit{position:absolute;right:12px;color:var(--muted);font-size:12px;pointer-events:none}
+input:not([type=checkbox]),select{width:100%;height:42px;border:1px solid #cedbd2;background:#fbfdfb;border-radius:9px;padding:9px 11px;color:var(--ink);min-width:0}input::placeholder{color:#829189}input:invalid{border-color:#b64e3e}input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button{appearance:none}
+.hint{font-size:11px;color:var(--muted);line-height:1.45;margin:0}.rule{height:1px;background:var(--line);margin:19px 0}
+.checkline{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-weight:650}.checkline input{width:17px;height:17px;accent-color:var(--green);margin:0}.checkline label{cursor:pointer}
+.inline-note{display:flex;gap:9px;align-items:flex-start;border-radius:10px;background:#f0f6ef;color:#496454;padding:11px 12px;margin-top:16px;font-size:12px}.inline-note .icon{width:16px;height:16px;margin-top:1px}
+.summary{background:var(--dark);color:#f2faf0;border:1px solid #174a3c;border-radius:18px;padding:23px;box-shadow:0 5px 15px #103f3518}
+.summary .eyebrow{color:#bce9a8}.summary h2{margin:5px 0 0}.totalblock{padding:20px 0 18px;border-bottom:1px solid #ffffff30}.totalnum{font-size:clamp(34px,3.3vw,51px);font-weight:750;line-height:1.08;letter-spacing:-.06em;color:#c9f1b7;overflow-wrap:anywhere}.totalnum small{font-size:19px;letter-spacing:0;font-weight:550}.summary .sub{color:#c0d6c7}
+.breakdown{display:grid;gap:10px;padding:17px 0;border-bottom:1px solid #ffffff30}.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:13px}.row span:first-child{color:#c8dcd0}.row strong{font-weight:650;text-align:right;white-space:nowrap}
+.bar{height:8px;border-radius:9px;overflow:hidden;display:flex;background:#ffffff25;margin:15px 0 4px;gap:2px}.bar i{display:block;height:100%;min-width:0}.legend{font-size:11px;color:#c0d6c7}
+.costrow{padding:15px 0 18px}.costrow strong{font-size:20px;color:#e5f7dc}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;padding:11px 15px;font-weight:700;border:1px solid transparent;min-height:43px;line-height:1.3}.btn .icon{width:18px;height:18px}.primary{background:var(--accent);color:#183d2a;width:100%}.primary:hover{background:#d0f4bd}.secondary{background:transparent;color:inherit;border-color:#ffffff50;width:100%;margin-top:9px}.secondary:hover{background:#ffffff12}.lightbtn{background:white;border-color:var(--line);color:var(--ink)}.lightbtn:hover{background:#edf5ed}.tinybtn{padding:7px 11px;min-height:34px;font-size:12px}
+.exportnote{font-size:11px;color:#bfd5c6;text-align:center;margin:11px 0 0}.belowcard{padding:18px 20px}.belowcard .icon{color:var(--green)}.tiphead{display:flex;align-items:center;gap:9px;margin-bottom:7px}.belowcard p{color:var(--muted);font-size:13px;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.actions .btn{flex:1}
+[hidden]{display:none!important}.error{color:#ffded5;font-size:12px;margin:8px 0}.empty{padding:28px;text-align:center;color:var(--muted)}.history-list{display:grid;gap:12px}.history-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:15px}.history-item .actions{margin:0;flex-shrink:0}.history-item .actions .btn{flex:initial}
+dialog{border:1px solid var(--line);border-radius:18px;padding:24px;max-width: min(480px,calc(100% - 28px));color:var(--ink);box-shadow:0 15px 60px #18363033}dialog::backdrop{background:#102d2480}dialog p,dialog li{color:var(--muted)}dialog ol{padding-left:22px}dialog .btn{width:100%;background:var(--soft)}
+.toast{position:fixed;bottom:22px;right:22px;background:var(--dark);color:white;padding:12px 18px;border-radius:12px;box-shadow:0 4px 20px #0002;z-index:9;max-width:calc(100% - 44px)}
+@media(min-width:1500px){main{padding-left:48px;padding-right:48px}}
+@media(max-width:1120px){.shell{grid-template-columns:180px minmax(0,1fr)}aside{padding:25px 12px}.brand{gap:8px;padding-left:3px}.brandname{font-size:20px}main{padding-left:23px;padding-right:23px}.layout{gap:15px;grid-template-columns:minmax(0,1.3fr) minmax(245px,.85fr)}.card,.summary{padding:18px}.fields{gap:12px 8px}}
+@media(max-width:850px){.shell{display:block}aside{position:static;height:auto;padding:12px 18px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.brand{padding:0}.brandmark{width:36px;height:36px;border-radius:10px}.brand small,.navlabel,.sidefoot{display:none}nav{display:flex;gap:3px}.navbtn{padding:9px;gap:6px;font-size:12px}.topbar{height:52px;margin-bottom:15px}main{padding:0 18px 28px}.layout{grid-template-columns:minmax(0,1.35fr) minmax(235px,.85fr)}}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.hero{min-height:160px}.hero-copy{padding:20px;max-width:73%}.hero-art{width:35%;min-width:115px;opacity:.85}.hero p{font-size:13px}.hero .eyebrow{font-size:9px}.local{font-size:0}.local .dot{width:8px;height:8px}.navbtn span{display:none}.navbtn .icon{width:21px;height:21px}.brandname{font-size:21px}.fields{gap:12px 9px}.card,.summary{padding:18px}.totalnum{font-size:44px}.history-item{align-items:flex-start;flex-direction:column}}
+@media(max-width:380px){.fields{grid-template-columns:1fr 1fr}.half{grid-column:span 2}.hero-copy{max-width:78%}main{padding-left:12px;padding-right:12px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2C9 7 5 10.4 5 15a7 7 0 0 0 14 0c0-4.6-4-8-7-13Z"/><path d="M8.5 15.5c.2 2 1.5 3.3 3.5 3.5"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v4H8zM8 14h1m3 0h1m3 0h.1M8 18h1m3 0h1m3 0h.1"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5M12 7v5l3 2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.6 2.6 0 0 1 5.2.2c0 2-2.7 2.4-2.7 4.4m0 3.2h.01"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5V21H6zM14 2.5V8h5M9 12h7m-7 4h7"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M5 12v8h14v-8"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M4 3h14l3 3v15H4zM8 3v6h9V3M8 21v-8h9v8"/></symbol>
+</svg>
+<div class="shell">
+<aside>
+ <div class="brand"><div class="brandmark"><svg class="icon"><use href="#i-drop"/></svg></div><div><div class="brandname">LagoaCalc</div><small>Revestimento de lagoas</small></div></div>
+ <div class="navlabel">Área de trabalho</div>
+ <nav aria-label="Navegação">
+ <button class="navbtn active" id="navCalc" aria-label="Calculadora"><svg class="icon"><use href="#i-calc"/></svg><span>Calculadora</span></button>
+ <button class="navbtn" id="navHistory" aria-label="Histórico"><svg class="icon"><use href="#i-history"/></svg><span>Histórico</span></button>
+ <button class="navbtn" id="navHelp" aria-label="Como funciona"><svg class="icon"><use href="#i-help"/></svg><span>Como funciona</span></button>
+ </nav>
+ <div class="sidefoot"><strong>Ferramenta de orçamento</strong>Estimativa de materiais para lagoas retangulares.</div>
+</aside>
+<main><div class="inner">
+<div class="topbar"><div class="crumb"><svg class="icon"><use href="#i-layers"/></svg> Área de trabalho <svg class="icon"><use href="#i-chevron"/></svg><strong id="crumbName">Calculadora</strong></div><div class="local"><i class="dot"></i> Funciona no navegador</div></div>
+<section id="calcView">
+<div class="hero">
+ <div class="hero-copy"><div class="eyebrow"><svg class="icon"><use href="#i-layers"/></svg> Planejamento de materiais</div><h1>Calculadora de lagoas</h1><p>Informe as medidas e estime a área de revestimento para gerar sua planilha.</p></div>
+ <div class="hero-art" aria-hidden="true">
+ <svg viewBox="0 0 360 196" preserveAspectRatio="xMidYMid slice">
+ <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M20 0H0V20" fill="none" stroke="#79a88b" stroke-width=".6" opacity=".4"/></pattern><linearGradient id="water" x2=".8" y2="1"><stop stop-color="#76bbad"/><stop offset="1" stop-color="#368e86"/></linearGradient></defs>
+ <rect width="360" height="196" fill="url(#grid)"/>
+ <g fill="none" stroke="#76a88a" stroke-width="1" opacity=".37">
+ <path d="M190 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M211 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M232 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M253 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M274 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M295 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M316 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88"/>
+ </g>
+ <g stroke-linejoin="round">
+ <path d="m24 105 141-74 169 65-143 77z" fill="#83ad88" stroke="#477b59" stroke-width="1.4"/>
+ <path d="m24 105 167 68v13L24 118z" fill="#719575" stroke="#477b59"/>
+ <path d="m191 173 143-77v13l-143 77z" fill="#5f866b" stroke="#477b59"/>
+ <path d="m42 103 124-63 149 57-125 66z" fill="#d4d7a1" stroke="#71916a" stroke-width="1.3"/>
+ <path d="m52 104 115-58 137 52-114 60z" fill="#9aab76" stroke="#6f8d63"/>
+ <path d="m73 106 95-49 114 43-94 50z" fill="url(#water)" stroke="#377d72" stroke-width="1.4"/>
+ <g fill="none" stroke="#d2f0dd" stroke-width="1.2" opacity=".85"><path d="m107 106 25-13m-5 20 33-17m-11 25 35-18m-7 26 24-12m-24-42 21 8m11 9 23 9"/></g>
+ </g>
+ <g fill="none" stroke="#477b59" stroke-width="1" stroke-dasharray="3 3"><path d="m30 130 154 63m16 0 137-73"/></g>
+ </svg></div>
+</div>
+<div class="layout">
+<form id="calcForm" class="stack">
+<section class="card">
+ <div class="cardhead"><span class="step">01</span><div><h2>Dados da lagoa</h2><p class="sub">Medidas internas do fundo e das laterais.</p></div></div>
+ <div class="fields">
+ <div class="field full"><label for="project">Nome do projeto</label><input id="project" value="Lagoa 01" maxlength="100"></div>
+ <div class="field"><label for="length">Comprimento</label><div class="inputwrap"><input id="length" type="number" min="0.01" step="any" value="20" required><span class="unit">m</span></div></div>
+ <div class="field"><label for="width">Largura</label><div class="inputwrap"><input id="width" type="number" min="0.01" step="any" value="12" required><span class="unit">m</span></div></div>
+ <div class="field"><label for="depth">Profundidade</label><div class="inputwrap"><input id="depth" type="number" min="0" step="any" value="2" required><span class="unit">m</span></div></div>
+ <div class="field full"><label for="slope">Talude lateral (horizontal / vertical)</label><div class="inputwrap"><input id="slope" type="number" min="0" step="any" value="1.5" required><span class="unit">: 1</span></div><p class="hint">Exemplo: 1,5 significa 1,5 m na horizontal para cada 1 m de profundidade.</p></div>
+ </div>
+ <div class="inline-note"><svg class="icon"><use href="#i-info"/></svg><span>Meça comprimento e largura no fundo da lagoa. O cálculo considera o mesmo talude nos quatro lados.</span></div>
+</section>
+<section class="card">
+ <div class="cardhead"><span class="step">02</span><div><h2>Revestimento</h2><p class="sub">Material, ancoragem e margem de instalação.</p></div></div>
+ <div class="fields">
+ <div class="field full"><label for="material">Tipo de revestimento</label><select id="material"><option>Geomembrana PEAD</option><option>Geomembrana PVC</option><option>Geomembrana LLDPE</option><option>Outro revestimento</option></select></div>
+ <div class="field full"><label for="reserve">Margem para emendas e recortes</label><div class="inputwrap"><input id="reserve" type="number" min="0" max="100" step="any" value="10" required><span class="unit">%</span></div></div>
+ </div>
+ <div class="rule"></div>
+ <div class="checkline"><input id="anchor" type="checkbox" checked><label for="anchor">Incluir vala de ancoragem</label></div>
+ <div id="anchorFields" class="fields">
+ <div class="field"><label for="trenchWidth">Largura da vala</label><div class="inputwrap"><input id="trenchWidth" type="number" min="0" step="any" value="0.4" required><span class="unit">m</span></div></div>
+ <div class="field"><label for="trenchDepth">Profundidade</label><div class="inputwrap"><input id="trenchDepth" type="number" min="0" step="any" value="0.4" required><span class="unit">m</span></div></div>
+ <p class="hint full">Estimativa pelo perímetro superior × (largura + 2 × profundidade da vala).</p>
+ </div>
+</section>
+<section class="card">
+ <div class="cardhead"><span class="step">03</span><div><h2>Custos opcionais</h2><p class="sub">Preencha os preços para estimar o custo dos materiais.</p></div></div>
+ <div class="fields">
+ <div class="field full"><label for="price">Preço do revestimento (R$/m²)</label><input id="price" type="number" min="0" step="any" placeholder="Ex.: 18,50"></div>
+ </div>
+ <div class="rule"></div>
+ <div class="checkline"><input id="geo" type="checkbox"><label for="geo">Incluir geotêxtil de proteção</label></div>
+ <div class="fields" id="geoFields" hidden><div class="field full"><label for="geoPrice">Preço do geotêxtil (R$/m²)</label><input id="geoPrice" type="number" min="0" step="any" placeholder="Ex.: 6,00"><p class="hint">A estimativa usa a mesma área e margem do revestimento.</p></div></div>
+</section>
+</form>
+<div class="stack">
+<section class="summary" aria-live="polite">
+ <div class="eyebrow"><svg class="icon" style="width:15px;height:15px"><use href="#i-calc"/></svg> Atualização automática</div>
+ <h2>Resumo do cálculo</h2>
+ <div class="totalblock"><div class="sub">Área total de revestimento</div><div class="totalnum" id="totalArea">—</div><div class="sub" id="totalCaption">Com margem de instalação</div>
+ <div class="bar" aria-hidden="true"><i id="barBase" style="background:#80c9a8"></i><i id="barSide" style="background:#4eaa91"></i><i id="barAnchor" style="background:#dfbd75"></i><i id="barReserve" style="background:#bce9a8"></i></div>
+ <div class="legend">Fundo · Taludes · Vala · Margem</div></div>
+ <div class="breakdown">
+ <div class="row"><span>Área do fundo</span><strong id="outBase">—</strong></div>
+ <div class="row"><span>Taludes laterais</span><strong id="outSide">—</strong></div>
+ <div class="row"><span>Vala de ancoragem</span><strong id="outAnchor">—</strong></div>
+ <div class="row"><span>Emendas e recortes</span><strong id="outReserve">—</strong></div>
+ <div class="row"><span>Dimensões superiores</span><strong id="outTop">—</strong></div>
+ </div>
+ <div class="costrow"><div class="sub">Custo estimado dos materiais</div><strong id="outCost">—</strong><div class="sub" id="costNote">Informe os preços para calcular.</div></div>
+ <div class="error" id="error" hidden>Confira as medidas e os preços informados.</div>
+ <button class="btn primary" id="exportBtn"><svg class="icon"><use href="#i-file"/></svg> Baixar planilha Excel</button>
+ <button class="btn secondary" id="shareBtn"><svg class="icon"><use href="#i-share"/></svg> Compartilhar planilha</button>
+ <p class="exportnote">Arquivo .xlsx com dados e fórmulas</p>
+</section>
+<section class="card belowcard"><div class="tiphead"><svg class="icon"><use href="#i-save"/></svg><h3>Salvar projeto</h3></div><p>Guarde este cálculo no histórico deste navegador para consultar depois.</p><div class="actions"><button class="btn lightbtn" id="saveBtn"><svg class="icon"><use href="#i-save"/></svg> Salvar no histórico</button></div></section>
+<section class="card belowcard"><div class="tiphead"><svg class="icon"><use href="#i-info"/></svg><h3>Sobre a estimativa</h3></div><p>Confira as medidas no local. O cálculo é uma estimativa geométrica de materiais e não substitui o projeto técnico da lagoa.</p></section>
+</div>
+</div>
+</section>
+<section id="historyView" hidden><div class="card"><div class="cardhead"><span class="step"><svg class="icon"><use href="#i-history"/></svg></span><div><h2>Histórico de projetos</h2><p class="sub">Cálculos salvos neste navegador.</p></div></div><div id="historyList" class="history-list"></div><div class="actions"><button class="btn lightbtn" id="backBtn">Voltar à calculadora</button></div></div></section>
+</div></main>
+</div>
+<dialog id="helpDialog"><h2>Como usar o LagoaCalc</h2><ol><li>Informe as medidas do fundo, a profundidade e o talude de cada lado.</li><li>Escolha o revestimento e ajuste a margem e a vala de ancoragem conforme o projeto.</li><li>Se quiser, informe os preços e inclua o geotêxtil.</li><li>Baixe a planilha Excel ou compartilhe pelo dispositivo, quando disponível.</li></ol><p>O cálculo considera uma lagoa retangular, com taludes iguais. A vala é uma aproximação sem correção dos cantos. A margem é aplicada à soma das áreas do fundo, taludes e vala. Verifique as quantidades e o projeto técnico antes de comprar materiais.</p><button class="btn" id="closeHelp">Entendi</button></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script>
+const $ = id => document.getElementById(id);
+const ids = ['project','length','width','depth','slope','material','reserve','anchor','trenchWidth','trenchDepth','price','geo','geoPrice'];
+const numeric = ['length','width','depth','slope','reserve','trenchWidth','trenchDepth','price','geoPrice'];
+const fmt = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
+const money = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const area = n => fmt.format(n)+' m²';
+function read() {
+  return Object.fromEntries(ids.map(id => {
+    const el=$(id);
+    return [id,el.type==='checkbox'?el.checked:numeric.includes(id)?(el.value.trim()===''?null:Number(el.value)):el.value.trim()];
+  }));
+}
+function calculate(v) {
+  const required=['length','width','depth','slope','reserve',...(v.anchor?['trenchWidth','trenchDepth']:[])];
+  if(required.some(k=>v[k]===null || !Number.isFinite(v[k]) || v[k]<0) || v.length<=0 || v.width<=0 || v.reserve>100 ||
+     ['price',...(v.geo?['geoPrice']:[])].some(k=>v[k]!==null && (!Number.isFinite(v[k])||v[k]<0))) return null;
+  const L=v.length,W=v.width,h=v.depth,s=v.slope;
+  const topL=L+2*s*h, topW=W+2*s*h, perimeter=2*(topL+topW);
+  const base=L*W, side=2*(L+W+2*s*h)*h*Math.sqrt(1+s*s);
+  const trench=v.anchor?perimeter*(v.trenchWidth+2*v.trenchDepth):0;
+  const reserve=(base+side+trench)*v.reserve/100, total=base+side+trench+reserve;
+  const membraneCost=v.price===null?null:total*v.price;
+  const geoCost=!v.geo||v.geoPrice===null?null:total*v.geoPrice;
+  const cost=membraneCost===null&&geoCost===null?null:(membraneCost||0)+(geoCost||0);
+  if (![topL,topW,perimeter,base,side,trench,reserve,total,...[membraneCost,geoCost,cost].filter(x=>x!==null)].every(Number.isFinite)) return null;
+  return {topL,topW,perimeter,base,side,trench,reserve,total,membraneCost,geoCost,cost};
+}
+let current=null;
+function update(){
+  const v=read(), c=calculate(v); current=c;
+  $('anchorFields').hidden=!v.anchor; $('geoFields').hidden=!v.geo;
+  $('trenchWidth').disabled=$('trenchDepth').disabled=!v.anchor; $('geoPrice').disabled=!v.geo;
+  $('error').hidden=!!c; ['exportBtn','shareBtn','saveBtn'].forEach(id=>$(id).disabled=!c);
+  $('totalArea').innerHTML=c?fmt.format(c.total)+' <small>m²</small>':'—';
+  for(const [id,key] of [['outBase','base'],['outSide','side'],['outAnchor','trench'],['outReserve','reserve']]) $(id).textContent=c?area(c[key]):'—';
+  $('outTop').textContent=c?fmt.format(c.topL)+' × '+fmt.format(c.topW)+' m':'—';
+  $('outCost').textContent=c&&c.cost!==null?money.format(c.cost):'—';
+  $('costNote').textContent=!c||c.cost===null?'Informe os preços para calcular.':(c.membraneCost===null||(v.geo&&c.geoCost===null))?'Subtotal dos preços informados.':'Materiais com preços informados.';
+  const parts=c?[c.base,c.side,c.trench,c.reserve]:[0,0,0,0];
+  ['barBase','barSide','barAnchor','barReserve'].forEach((id,i)=>$(id).style.width=(c&&c.total?100*parts[i]/c.total:0)+'%');
+}
+$('calcForm').addEventListener('input',update);
+$('calcForm').addEventListener('change',update);
+$('calcForm').addEventListener('submit',e=>e.preventDefault());
+let toastTimer;
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3200);}
+const storageKey='lagoacalc-projects-v1';
+function getHistory(){try{const x=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(x)?x:[];}catch{return [];}}
+function putHistory(x){try{localStorage.setItem(storageKey,JSON.stringify(x));return true;}catch{toast('Não foi possível salvar neste navegador.');return false;}}
+function setValues(v){for(const id of ids){if(!(id in v))continue; if($(id).type==='checkbox')$(id).checked=!!v[id];else $(id).value=v[id]??'';}update();}
+function view(which){
+  $('calcView').hidden=which!=='calc';$('historyView').hidden=which!=='history';
+  $('navCalc').classList.toggle('active',which==='calc');$('navHistory').classList.toggle('active',which==='history');
+  $('crumbName').textContent=which==='calc'?'Calculadora':'Histórico';
+  if(which==='history')renderHistory();
+}
+$('navCalc').onclick=$('backBtn').onclick=()=>view('calc');
+$('navHistory').onclick=()=>view('history');
+$('navHelp').onclick=()=>$('helpDialog').showModal();
+$('closeHelp').onclick=()=>$('helpDialog').close();
+$('saveBtn').onclick=()=>{
+  if(!current)return;
+  const v=read(), list=getHistory();
+  list.unshift({id:Date.now()+'-'+Math.random().toString(36).slice(2),date:new Date().toISOString(),values:v});
+  if(putHistory(list))toast('Projeto salvo no histórico.');
+};
+function makeButton(label,fn){const b=document.createElement('button');b.className='btn lightbtn tinybtn';b.type='button';b.textContent=label;b.onclick=fn;return b;}
+function renderHistory(){
+  const root=$('historyList');root.replaceChildren();const list=getHistory();
+  if(!list.length){const p=document.createElement('p');p.className='empty';p.textContent='Nenhum projeto salvo ainda.';root.append(p);return;}
+  for(const item of list){
+    const c=item.values&&calculate(item.values);if(!c)continue;
+    const row=document.createElement('div');row.className='history-item';
+    const info=document.createElement('div'), title=document.createElement('h3'), sub=document.createElement('p');
+    title.textContent=item.values.project||'Projeto sem nome';sub.className='sub';
+    sub.textContent=new Date(item.date).toLocaleDateString('pt-BR')+' · '+area(c.total);
+    info.append(title,sub);const actions=document.createElement('div');actions.className='actions';
+    actions.append(makeButton('Abrir',()=>{setValues(item.values);view('calc');toast('Projeto aberto.');}),makeButton('Excluir',()=>{
+      if(confirm('Excluir este projeto do histórico?')&&putHistory(getHistory().filter(x=>x.id!==item.id)))renderHistory();
+    }));row.append(info,actions);root.append(row);
+  }
+}
+// Minimal Office Open XML workbook, with uncompressed ZIP entries.
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]));
+const enc=new TextEncoder();
+const crcTable=Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;return c>>>0;});
+function crc32(bytes){let c=0xffffffff;for(const b of bytes)c=crcTable[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0;}
+function zip(files){
+  const chunks=[],central=[];let offset=0,centralSize=0;
+  const u16=(d,o,n)=>d.setUint16(o,n,true),u32=(d,o,n)=>d.setUint32(o,n>>>0,true);
+  for(const [name,body] of Object.entries(files)){
+    const n=enc.encode(name),b=enc.encode(body),crc=crc32(b);
+    const h=new Uint8Array(30+n.length),d=new DataView(h.buffer);
+    u32(d,0,0x04034b50);u16(d,4,20);u16(d,6,0x800);u16(d,12,33);u32(d,14,crc);u32(d,18,b.length);u32(d,22,b.length);u16(d,26,n.length);h.set(n,30);
+    const z=new Uint8Array(46+n.length),q=new DataView(z.buffer);
+    u32(q,0,0x02014b50);u16(q,4,20);u16(q,6,20);u16(q,8,0x800);u16(q,14,33);u32(q,16,crc);u32(q,20,b.length);u32(q,24,b.length);u16(q,28,n.length);u32(q,42,offset);z.set(n,46);
+    chunks.push(h,b);central.push(z);offset+=h.length+b.length;centralSize+=z.length;
+  }
+  const end=new Uint8Array(22),e=new DataView(end.buffer);u32(e,0,0x06054b50);u16(e,8,central.length);u16(e,10,central.length);u32(e,12,centralSize);u32(e,16,offset);
+  return new Blob([...chunks,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function workbook(v,c){
+  // Column B holds inputs and formulas. Formula values are cached for spreadsheet viewers.
+  const rows=[
+    ['LagoaCalc — Estimativa de revestimento',null,'head'],
+    ['Projeto',v.project||'Projeto sem nome'],
+    ['Data',new Date().toLocaleDateString('pt-BR')],
+    ['Revestimento',v.material],
+    ['MEDIDAS E PARÂMETROS',null,'head'],
+    ['Comprimento do fundo (m)',v.length],
+    ['Largura do fundo (m)',v.width],
+    ['Profundidade (m)',v.depth],
+    ['Talude horizontal / vertical',v.slope],
+    ['Margem (%)',v.reserve],
+    ['Vala de ancoragem',v.anchor?'Sim':'Não'],
+    ['Largura da vala (m)',v.anchor?v.trenchWidth:0],
+    ['Profundidade da vala (m)',v.anchor?v.trenchDepth:0],
+    ['Geotêxtil',v.geo?'Sim':'Não'],
+    ['Preço revestimento (R$/m²)',v.price],
+    ['Preço geotêxtil (R$/m²)',v.geo?v.geoPrice:null],
+    ['RESULTADOS',null,'head'],
+    ['Comprimento superior (m)',c.topL,'num','B6+2*B9*B8'],
+    ['Largura superior (m)',c.topW,'num','B7+2*B9*B8'],
+    ['Perímetro superior (m)',c.perimeter,'num','2*(B18+B19)'],
+    ['Área do fundo (m²)',c.base,'num','B6*B7'],
+    ['Área dos taludes (m²)',c.side,'num','2*(B6+B7+2*B9*B8)*B8*SQRT(1+B9^2)'],
+    ['Área da vala (m²)',c.trench,'num','IF(B11="Sim",B20*(B12+2*B13),0)'],
+    ['Margem de instalação (m²)',c.reserve,'num','SUM(B21:B23)*B10/100'],
+    ['Área total (m²)',c.total,'num','SUM(B21:B24)'],
+    ['Custo revestimento (R$)',c.membraneCost,'cash','IF(ISNUMBER(B15),B25*B15,"")'],
+    ['Custo geotêxtil (R$)',c.geoCost,'cash','IF(AND(B14="Sim",ISNUMBER(B16)),B25*B16,"")'],
+    ['Custo dos materiais informados (R$)',c.cost,'cash','IF(COUNT(B26:B27)=0,"",SUM(B26:B27))'],
+    ['Estimativa geométrica para lagoa retangular com taludes iguais.',null],
+    ['Vala aproximada sem correção dos cantos. Confira o projeto técnico.',null]
+  ];
+  const cell=(col,r,val,style,formula)=>{
+    const ref=col+r, s=style?' s="'+style+'"':'';
+    if(formula){return '<c r="'+ref+'"'+s+(val===null?' t="str"':'')+'><f>'+esc(formula)+'</f><v>'+(val===null?'':val)+'</v></c>';}
+    if(val===null||val===undefined)return '';
+    if(typeof val==='number')return '<c r="'+ref+'"'+s+'><v>'+val+'</v></c>';
+    return '<c r="'+ref+'" t="inlineStr"'+s+'><is><t xml:space="preserve">'+esc(val)+'</t></is></c>';
+  };
+  const sheet=rows.map(([a,b,t,f],i)=>'<row r="'+(i+1)+'">'+cell('A',i+1,a,t==='head'?1:0)+cell('B',i+1,b,t==='head'?1:t==='cash'?3:t==='num'?2:0,f)+'</row>').join('');
+  const pro='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+  return zip({
+    '[Content_Types].xml':pro+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>',
+    '_rels/.rels':pro+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+    'xl/workbook.xml':pro+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="Estimativa" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>',
+    'xl/_rels/workbook.xml.rels':pro+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>',
+    'xl/worksheets/sheet1.xml':pro+'<worksheet xmlns="'+ns+'"><cols><col min="1" max="1" width="54" customWidth="1"/><col min="2" max="2" width="26" customWidth="1"/></cols><sheetData>'+sheet+'</sheetData></worksheet>',
+    'xl/styles.xml':pro+'<styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="&quot;R$&quot; #,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF103F35"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+  });
+}
+function fileName(v){return 'LagoaCalc-'+(v.project||'projeto').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,70)+'.xlsx';}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+$('exportBtn').onclick=()=>{const v=read(),c=calculate(v);if(c){download(workbook(v,c),fileName(v));toast('Planilha Excel gerada.');}};
+$('shareBtn').onclick=async()=>{
+  const v=read(),c=calculate(v);if(!c)return;
+  const blob=workbook(v,c),file=new File([blob],fileName(v),{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:v.project||'Planilha de lagoa'});}catch(e){if(e.name!=='AbortError'){download(blob,file.name);toast('Planilha baixada para compartilhar.');}}
+  }else{download(blob,file.name);toast('Planilha baixada. Você pode enviá-la como arquivo.');}
+};
+update();
+
+</script>
+</body>
+</html>
