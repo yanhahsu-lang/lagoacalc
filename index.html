@@ -60,6 +60,21 @@ dialog{border:1px solid var(--line);border-radius:18px;padding:24px;max-width: m
 .scene-foot{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 13px;color:var(--muted);font-size:11px}
 .scene-measures{color:var(--ink);font-weight:650}
 
+/* Controles de tempo da visualização */
+.sim-controls{border-top:1px solid var(--line);padding:13px;background:var(--white);display:grid;gap:10px}
+.sim-title{font-size:14px;font-weight:700;color:var(--ink)}
+.sim-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sim-settings input,.sim-settings select{height:36px;padding:6px 9px}
+.sim-timeline{display:flex;align-items:center;gap:12px}
+.sim-timeline button{white-space:nowrap;font-size:12px;padding:7px 10px;background:var(--soft)}
+.sim-timeline input{min-width:0;width:100%;accent-color:var(--green)}
+.sim-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.sim-stats>div{border-radius:8px;background:var(--paper);padding:8px;min-width:0}
+.sim-stats span,.sim-stats strong{display:block}
+.sim-stats span{font-size:10px;color:var(--muted)}
+.sim-stats strong{font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:380px){.sim-stats{grid-template-columns:1fr 1fr}.sim-settings{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -123,11 +138,27 @@ dialog{border:1px solid var(--line);border-radius:18px;padding:24px;max-width: m
  </div>
  <div class="inline-note"><svg class="icon"><use href="#i-info"/></svg><span>Meça comprimento e largura no fundo da lagoa. O cálculo considera o mesmo talude nos quatro lados.</span></div>
  <div class="scene3d">
-  <div class="scene3d-head"><h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Visualização 3D</h3><button class="scene-reset" id="sceneReset" type="button">Restaurar vista</button></div>
+  <div class="scene3d-head"><h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Visualização da lagoa</h3><button class="scene-reset" id="sceneReset" type="button">Restaurar vista</button></div>
   <div class="scene-stage" id="sceneStage" tabindex="0" role="group" aria-label="Vista 3D da lagoa. Arraste ou use as setas para girar.">
    <svg id="sceneSvg" viewBox="0 0 600 300" role="img" aria-label="Modelo tridimensional ilustrativo da lagoa"></svg>
   </div>
   <div class="scene-foot"><span id="sceneMeasures" class="scene-measures"></span><span>Arraste para girar</span></div>
+  <div class="sim-controls">
+   <div class="sim-title">Simulação 4D</div>
+   <div class="sim-settings">
+    <div class="field"><label for="sceneMode">Movimento</label><select id="sceneMode"><option value="fill">Encher</option><option value="drain">Esvaziar</option></select></div>
+    <div class="field"><label for="sceneDuration">Duração simulada (h)</label><input id="sceneDuration" type="number" min="0.01" max="100000" step="any" value="24"></div>
+   </div>
+   <div class="sim-timeline"><button type="button" class="scene-reset" id="scenePlay">▶ Reproduzir</button><input id="sceneProgress" type="range" min="0" max="1000" step="1" value="550" aria-label="Avanço da simulação"></div>
+   <div class="sim-stats">
+    <div><span>Tempo decorrido</span><strong id="simTime">—</strong></div>
+    <div><span>Nível da água</span><strong id="simLevel">—</strong></div>
+    <div><span>Volume de água</span><strong id="simVolume">—</strong></div>
+   </div>
+   <p class="hint" id="simCapacity"></p>
+   <p class="hint">O nível varia linearmente com o tempo nesta simulação ilustrativa.</p>
+  </div>
+
  </div>
 
 </section>
@@ -193,10 +224,11 @@ const fmt = new Intl.NumberFormat('pt-BR',{maximumFractionDigits:2});
 const money = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const area = n => fmt.format(n)+' m²';
 function read() {
-  return Object.fromEntries(ids.map(id => {
+  const data=Object.fromEntries(ids.map(id => {
     const el=$(id);
     return [id,el.type==='checkbox'?el.checked:numeric.includes(id)?(el.value.trim()===''?null:Number(el.value)):el.value.trim()];
   }));
+  data.sim=simSnapshot();return data;
 }
 function calculate(v) {
   const required=['length','width','depth','slope','reserve',...(v.anchor?['trenchWidth','trenchDepth']:[])];
@@ -236,7 +268,7 @@ function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTime
 const storageKey='lagoacalc-projects-v1';
 function getHistory(){try{const x=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(x)?x:[];}catch{return [];}}
 function putHistory(x){try{localStorage.setItem(storageKey,JSON.stringify(x));return true;}catch{toast('Não foi possível salvar neste navegador.');return false;}}
-function setValues(v){for(const id of ids){if(!(id in v))continue; if($(id).type==='checkbox')$(id).checked=!!v[id];else $(id).value=v[id]??'';}update();}
+function setValues(v){for(const id of ids){if(!(id in v))continue; if($(id).type==='checkbox')$(id).checked=!!v[id];else $(id).value=v[id]??'';}restoreSimulation(v.sim);update();}
 function view(which){
   $('calcView').hidden=which!=='calc';$('historyView').hidden=which!=='history';
   $('navCalc').classList.toggle('active',which==='calc');$('navHistory').classList.toggle('active',which==='history');
@@ -290,6 +322,7 @@ function zip(files){
 }
 function workbook(v,c){
   // Column B holds inputs and formulas. Formula values are cached for spreadsheet viewers.
+  const sim=v.sim||{mode:'fill',progress:.55,duration:24}, sm=simMetrics(v,sim);
   const rows=[
     ['LagoaCalc — Estimativa de revestimento',null,'head'],
     ['Projeto',v.project||'Projeto sem nome'],
@@ -320,7 +353,18 @@ function workbook(v,c){
     ['Custo geotêxtil (R$)',c.geoCost,'cash','IF(AND(B14="Sim",ISNUMBER(B16)),B25*B16,"")'],
     ['Custo dos materiais informados (R$)',c.cost,'cash','IF(COUNT(B26:B27)=0,"",SUM(B26:B27))'],
     ['Estimativa geométrica para lagoa retangular com taludes iguais.',null],
-    ['Vala aproximada sem correção dos cantos. Confira o projeto técnico.',null]
+    ['Vala aproximada sem correção dos cantos. Confira o projeto técnico.',null],
+    ['SIMULAÇÃO 4D',null,'head'],
+    ['Duração simulada (h)',sim.duration,'num'],
+    ['Movimento',sim.mode==='fill'?'Encher':'Esvaziar'],
+    ['Progresso (%)',sim.progress,'pct'],
+    ['Tempo decorrido (h)',sm.time,'num','B32*B34'],
+    ['Nível da água (m)',sm.level,'num','B8*IF(B33="Encher",B34,1-B34)'],
+    ['Superfície da água (m²)',sm.surface,'num','B6*B7+2*B9*(B6+B7)*B36+4*B9^2*B36^2'],
+    ['Volume de água (m³)',sm.volume,'num','B6*B7*B36+B9*(B6+B7)*B36^2+4/3*B9^2*B36^3'],
+    ['Capacidade estimada (m³)',sm.capacity,'num','B6*B7*B8+B9*(B6+B7)*B8^2+4/3*B9^2*B8^3'],
+    ['O nível varia linearmente com o tempo nesta simulação ilustrativa.',null],
+    ['',null]
   ];
   const cell=(col,r,val,style,formula)=>{
     const ref=col+r, s=style?' s="'+style+'"':'';
@@ -329,7 +373,17 @@ function workbook(v,c){
     if(typeof val==='number')return '<c r="'+ref+'"'+s+'><v>'+val+'</v></c>';
     return '<c r="'+ref+'" t="inlineStr"'+s+'><is><t xml:space="preserve">'+esc(val)+'</t></is></c>';
   };
-  const sheet=rows.map(([a,b,t,f],i)=>'<row r="'+(i+1)+'">'+cell('A',i+1,a,t==='head'?1:0)+cell('B',i+1,b,t==='head'?1:t==='cash'?3:t==='num'?2:0,f)+'</row>').join('');
+  let sheet=rows.map(([a,b,t,f],i)=>'<row r="'+(i+1)+'">'+cell('A',i+1,a,t==='head'?1:0)+cell('B',i+1,b,t==='head'?1:t==='cash'?3:t==='num'?2:t==='pct'?4:0,f)+'</row>').join('');
+  const headerRow=rows.length+1;
+  sheet+='<row r="'+headerRow+'">'+['Progresso','Tempo (h)','Nível (m)','Superfície (m²)','Volume (m³)'].map((v,i)=>cell('ABCDE'[i],headerRow,v,1)).join('')+'</row>';
+  for(const [i,fraction] of [0,.25,.5,.75,1].entries()){
+    const r=headerRow+1+i, level=v.depth*(sim.mode==='fill'?fraction:1-fraction);
+    sheet+='<row r="'+r+'">'+cell('A',r,fraction,4)+
+      cell('B',r,sim.duration*fraction,2,'B32*A'+r)+
+      cell('C',r,level,2,'B8*IF(B33="Encher",A'+r+',1-A'+r+')')+
+      cell('D',r,waterSurface(v,level),2,'B6*B7+2*B9*(B6+B7)*C'+r+'+4*B9^2*C'+r+'^2')+
+      cell('E',r,waterVolume(v,level),2,'B6*B7*C'+r+'+B9*(B6+B7)*C'+r+'^2+4/3*B9^2*C'+r+'^3')+'</row>';
+  }
   const pro='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
   const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -339,8 +393,8 @@ function workbook(v,c){
     '_rels/.rels':pro+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
     'xl/workbook.xml':pro+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="Estimativa" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>',
     'xl/_rels/workbook.xml.rels':pro+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>',
-    'xl/worksheets/sheet1.xml':pro+'<worksheet xmlns="'+ns+'"><cols><col min="1" max="1" width="54" customWidth="1"/><col min="2" max="2" width="26" customWidth="1"/></cols><sheetData>'+sheet+'</sheetData></worksheet>',
-    'xl/styles.xml':pro+'<styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="&quot;R$&quot; #,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF103F35"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+    'xl/worksheets/sheet1.xml':pro+'<worksheet xmlns="'+ns+'"><cols><col min="1" max="1" width="54" customWidth="1"/><col min="2" max="2" width="26" customWidth="1"/><col min="3" max="5" width="22" customWidth="1"/></cols><sheetData>'+sheet+'</sheetData></worksheet>',
+    'xl/styles.xml':pro+'<styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="&quot;R$&quot; #,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF103F35"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
   });
 }
 function fileName(v){return 'LagoaCalc-'+(v.project||'projeto').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,70)+'.xlsx';}
@@ -357,7 +411,78 @@ $('shareBtn').onclick=async()=>{
 const sceneStage=$('sceneStage'), sceneSvg=$('sceneSvg');
 const sceneDefault={yaw:0.56,elevation:0.72};
 let sceneYaw=sceneDefault.yaw, sceneElevation=sceneDefault.elevation, sceneDrag=null;
+// Simulação ilustrativa no tempo. A altura varia linearmente durante o ciclo.
+const sceneSim={mode:'fill',progress:.55,duration:24,playing:false,frame:0,last:0};
+function simSnapshot(){return {mode:sceneSim.mode,progress:sceneSim.progress,duration:sceneSim.duration};}
+function waterVolume(v,z){
+  const n=v.length*v.width*z+v.slope*(v.length+v.width)*z*z+(4/3)*v.slope*v.slope*z*z*z;
+  return Number.isFinite(n)?n:null;
+}
+function waterSurface(v,z){
+  const n=(v.length+2*v.slope*z)*(v.width+2*v.slope*z);
+  return Number.isFinite(n)?n:null;
+}
+function simMetrics(v,sim){
+  const level=v.depth*(sim.mode==='fill'?sim.progress:1-sim.progress);
+  return {level,time:sim.duration*sim.progress,volume:waterVolume(v,level),capacity:waterVolume(v,v.depth),surface:waterSurface(v,level)};
+}
+function restoreSimulation(saved){
+  pauseSimulation();
+  if(!saved)return;
+  sceneSim.mode=saved.mode==='drain'?'drain':'fill';
+  sceneSim.progress=Number.isFinite(saved.progress)?Math.max(0,Math.min(1,saved.progress)):.55;
+  sceneSim.duration=Number.isFinite(saved.duration)&&saved.duration>=.01&&saved.duration<=100000?saved.duration:24;
+  $('sceneMode').value=sceneSim.mode;$('sceneDuration').value=sceneSim.duration;
+}
+function updateSimReadout(v,c){
+  const sim=v.sim||simSnapshot(),m=c?simMetrics(v,sim):null;
+  $('sceneProgress').value=Math.round(sim.progress*1000);
+  $('sceneProgress').setAttribute('aria-valuetext',fmt.format(sim.progress*100)+'%');
+  $('simTime').textContent=m?fmt.format(m.time)+' h':'—';
+  $('simLevel').textContent=m?fmt.format(m.level)+' m':'—';
+  $('simVolume').textContent=m&&m.volume!==null?fmt.format(m.volume)+' m³':'—';
+  $('simCapacity').textContent=m&&m.capacity!==null?'Capacidade estimada da lagoa: '+fmt.format(m.capacity)+' m³.':'';
+  $('scenePlay').disabled=!c;$('sceneProgress').disabled=!c;
+  if(!c&&sceneSim.playing)pauseSimulation();
+}
+function pauseSimulation(){
+  sceneSim.playing=false;cancelAnimationFrame(sceneSim.frame);sceneSim.frame=0;sceneSim.last=0;
+  $('scenePlay').textContent='▶ Reproduzir';
+}
+function tickSimulation(now){
+  if(!sceneSim.playing)return;
+  if(sceneSim.last){
+    sceneSim.progress=Math.min(1,sceneSim.progress+Math.min(now-sceneSim.last,100)/12000);
+  }
+  sceneSim.last=now;redrawScene();
+  if(sceneSim.progress>=1){pauseSimulation();return;}
+  sceneSim.frame=requestAnimationFrame(tickSimulation);
+}
+$('scenePlay').addEventListener('click',()=>{
+  if(sceneSim.playing){pauseSimulation();return;}
+  if(!calculate(read()))return;
+  if(sceneSim.progress>=1)sceneSim.progress=0;
+  sceneSim.playing=true;sceneSim.last=0;$('scenePlay').textContent='Ⅱ Pausar';
+  sceneSim.frame=requestAnimationFrame(tickSimulation);
+});
+$('sceneMode').addEventListener('change',()=>{
+  pauseSimulation();sceneSim.mode=$('sceneMode').value==='drain'?'drain':'fill';sceneSim.progress=0;redrawScene();
+});
+$('sceneProgress').addEventListener('input',()=>{
+  pauseSimulation();sceneSim.progress=Number($('sceneProgress').value)/1000;redrawScene();
+});
+$('sceneDuration').addEventListener('input',()=>{
+  const n=Number($('sceneDuration').value);
+  if(n>=.01&&n<=100000&&Number.isFinite(n)){sceneSim.duration=n;redrawScene();}
+  else pauseSimulation();
+});
+$('sceneDuration').addEventListener('change',()=>{
+  $('sceneDuration').value=sceneSim.duration;redrawScene();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseSimulation();});
+
 function drawLagoa3D(v,c){
+  updateSimReadout(v,c);
   if(!c){
     sceneSvg.innerHTML='<text x="300" y="150" text-anchor="middle" fill="#426555" font-size="15">Informe medidas válidas para visualizar.</text>';
     $('sceneMeasures').textContent='';return;
@@ -368,7 +493,8 @@ function drawLagoa3D(v,c){
   const ta=a+spread,tb=b+spread,margin=0.11,drop=0.072;
   const rect=(x,y,z)=>[[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
   const bottom=rect(a,b,0),rim=rect(ta,tb,h),outer=rect(ta+margin,tb+margin,h),lower=rect(ta+margin,tb+margin,-drop);
-  const waterZ=h*.23, water=rect(a+spread*.23,b+spread*.23,waterZ);
+  const level=v.sim.mode==='fill'?v.sim.progress:1-v.sim.progress;
+  const waterZ=h*level, water=rect(a+spread*level,b+spread*level,waterZ);
   const sy=Math.sin(sceneYaw),cy=Math.cos(sceneYaw),se=Math.sin(sceneElevation),ce=Math.cos(sceneElevation);
   const project3=([x,y,z])=>[x*cy-y*sy,(x*sy+y*cy)*se-z*ce];
   const depth=([x,y,z])=>(x*sy+y*cy)*ce+z*se;
@@ -403,14 +529,14 @@ function drawLagoa3D(v,c){
     face([outer[i],outer[j],rim[j],rim[i]],grass[i],'#71916a',.8);
     if(h>0)face([rim[i],rim[j],bottom[j],bottom[i]],banks[i],'#6f8d63',1.1);
   }
-  face(bottom,'#76bbad','#377d72',1);
-  if(h>0)face(water,'url(#water)','#377d72',1.2);
+  face(bottom,'#9aab76','#6f8d63',1);
+  if(waterZ>0)face(water,'url(#water)','#377d72',1.2);
   let detail='';
-  if(h>0){
+  if(waterZ>0){
     // Reflexos na superfície da água.
     for(const [u,vv,len] of [[-.55,-.3,.30],[-.15,.1,.38],[.22,-.38,.28],[.35,.4,.23],[-.62,.45,.20]]){
-      const x=(a+spread*.23)*u,y=(b+spread*.23)*vv,dx=(a+spread*.23)*len;
-      detail+=line([[x,y,waterZ+.00015],[x+dx*.5,y+.006,waterZ+.00015],[x+dx,y,waterZ+.00015]],'#d2f0dd',1.6,.8);
+      const x=(a+spread*level)*u,y=(b+spread*level)*vv,dx=(a+spread*level)*len;
+      detail+=line([[x,y,waterZ+.00015],[x+dx*.5,y+(b+spread*level)*.025,waterZ+.00015],[x+dx,y,waterZ+.00015]],'#d2f0dd',1.6,.8);
     }
   }
   // Os reflexos pertencem à superfície, para que as margens possam ocultá-los.
