@@ -66,11 +66,11 @@ aside{background-color:var(--dark);background-image:linear-gradient(160deg,#ffff
 .theme-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--white);color:var(--ink);font-size:11px;font-weight:650;white-space:nowrap}
 .theme-toggle .icon{width:15px;height:15px}
 .theme-toggle:hover{background:var(--soft)}
-.hero{background:linear-gradient(115deg,#103f35 0%,#164f40 58%,#23634e 100%);border:1px solid #38745b;border-radius:18px;min-height:206px;box-shadow:0 6px 20px #103f3520}
+.hero{background:linear-gradient(115deg,#103f35 0%,#164f40 58%,#23634e 100%);border:1px solid #38745b;border-radius:18px;min-height:196px;box-shadow:0 6px 20px #103f3520}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#c4efbd12 1px,transparent 1px),linear-gradient(90deg,#c4efbd12 1px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(90deg,transparent,#000 65%)}
 .hero::after{content:"";position:absolute;left:0;bottom:0;width:105px;height:3px;background:var(--accent);box-shadow:0 0 13px #bce9a888}
 .hero-copy{z-index:2}
-.hero h1{color:#f2faed}
+.hero h1{color:#f2faed;font-size:clamp(28px,2.6vw,38px)}
 .hero p{color:#c4ddca}
 .hero .eyebrow{color:var(--accent);letter-spacing:.12em}
 .hero-art{z-index:1;opacity:1}
@@ -100,7 +100,7 @@ label,.label{color:var(--label-ink)}
 :root[data-theme=dark] input::placeholder{color:#91ab9a}
 @media(max-width:650px){
  .top-actions{gap:5px}.local{display:none}.theme-toggle{padding:6px 8px;font-size:10px}
- .hero{min-height:170px}.hero-coord{display:none}.hero-art{opacity:.85}
+ .hero{min-height:160px}.hero-coord{display:none}.hero-art{opacity:.85}
  .card::before{left:18px}.totalnum{font-size:42px}
 }
 @media(max-width:380px){.crumb{font-size:11px;gap:4px}.crumb .icon:first-child{display:none}.theme-toggle{font-size:9px}}
