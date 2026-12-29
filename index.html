@@ -48,17 +48,17 @@ dialog{border:1px solid var(--line);border-radius:18px;padding:24px;max-width: m
 @media(max-width:650px){.layout{grid-template-columns:1fr}.hero{min-height:160px}.hero-copy{padding:20px;max-width:73%}.hero-art{width:35%;min-width:115px;opacity:.85}.hero p{font-size:13px}.hero .eyebrow{font-size:9px}.local{font-size:0}.local .dot{width:8px;height:8px}.navbtn span{display:none}.navbtn .icon{width:21px;height:21px}.brandname{font-size:21px}.fields{gap:12px 9px}.card,.summary{padding:18px}.totalnum{font-size:44px}.history-item{align-items:flex-start;flex-direction:column}}
 @media(max-width:380px){.fields{grid-template-columns:1fr 1fr}.half{grid-column:span 2}.hero-copy{max-width:78%}main{padding-left:12px;padding-right:12px}}
 /* Visualização tridimensional da lagoa */
-.scene3d{margin-top:18px;border:1px solid #d8e5da;border-radius:13px;overflow:hidden;background:#f5f9f3}
-.scene3d-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:#f8fbf6}
+.scene3d{margin-top:18px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--white)}
+.scene3d-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:var(--white)}
 .scene3d-head h3{font-size:14px;display:flex;align-items:center;gap:7px}
 .scene3d-head .icon{width:17px;height:17px;color:var(--green)}
-.scene-reset{border:1px solid #cbdcd0;background:white;color:var(--green);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:650}
-.scene-reset:hover{background:#e7f2e6}
-.scene-stage{position:relative;background:radial-gradient(ellipse at 50% 45%,#f8fcf5 0%,#e7f1e5 70%,#dcebdc 100%);cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}
+.scene-reset{border:1px solid var(--line);background:white;color:var(--green);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:650}
+.scene-reset:hover{background:var(--soft)}
+.scene-stage{position:relative;background:linear-gradient(135deg,var(--paper),var(--soft));cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}
 .scene-stage.dragging{cursor:grabbing}
 .scene-stage svg{width:100%;height:auto;aspect-ratio:2/1;display:block;overflow:hidden}
 .scene-foot{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 13px;color:var(--muted);font-size:11px}
-.scene-measures{color:#315744;font-weight:650}
+.scene-measures{color:var(--ink);font-weight:650}
 
 </style>
 </head>
@@ -359,7 +359,7 @@ const sceneDefault={yaw:0.56,elevation:0.72};
 let sceneYaw=sceneDefault.yaw, sceneElevation=sceneDefault.elevation, sceneDrag=null;
 function drawLagoa3D(v,c){
   if(!c){
-    sceneSvg.innerHTML='<text x="300" y="150" text-anchor="middle" fill="#496454" font-size="15">Informe medidas válidas para visualizar.</text>';
+    sceneSvg.innerHTML='<text x="300" y="150" text-anchor="middle" fill="#426555" font-size="15">Informe medidas válidas para visualizar.</text>';
     $('sceneMeasures').textContent='';return;
   }
   // Coordenadas proporcionais às medidas reais, normalizadas para manter a projeção estável.
@@ -383,43 +383,43 @@ function drawLagoa3D(v,c){
   const ox=300-(minX+maxX)*k/2,oy=146-(minY+maxY)*k/2;
   const point=p=>{const [x,y]=project3(p);return [ox+x*k,oy+y*k];};
   const pair=p=>point(p).map(n=>n.toFixed(2)).join(',');
-  const poly=(p,fill,stroke='#53765c',sw=1,extra='')=>'<polygon points="'+p.map(pair).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round" '+extra+'/>';
+  const poly=(p,fill,stroke='#477b59',sw=1,extra='')=>'<polygon points="'+p.map(pair).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round" '+extra+'/>';
   const line=(p,color,width,opacity=1)=>'<polyline points="'+p.map(pair).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-opacity="'+opacity+'" stroke-linecap="round" stroke-linejoin="round"/>';
   const faces=[];
   function face(p,fill,stroke,sw=1,detail=''){
     if(facing(p))faces.push({d:p.reduce((s,q)=>s+depth(q),0)/p.length,html:poly(p,fill,stroke,sw)+detail});
   }
-  const soil=['#a78460','#94704e','#a17c55','#b18c63'];
-  const grass=['#b4ce9a','#a9c58f','#b9d2a0','#acc995'];
-  const banks=['#829d7c','#789777','#8da683','#789775'];
+  const soil=['#719575','#5f866b','#719575','#83ad88'];
+  const grass=['#83ad88','#719575','#83ad88','#719575'];
+  const banks=['#9aab76','#71916a','#9aab76','#71916a'];
   for(let i=0;i<4;i++){
     const j=(i+1)%4, wall=[outer[i],lower[i],lower[j],outer[j]];
     let strata='';
     for(const f of [.40,.72]){
       const mix=(p,q)=>p.map((n,t)=>n+(q[t]-n)*f);
-      strata+=line([mix(outer[i],lower[i]),mix(outer[j],lower[j])],'#72543d',.9,.42);
+      strata+=line([mix(outer[i],lower[i]),mix(outer[j],lower[j])],'#477b59',.9,.42);
     }
-    face(wall,soil[i],'#886d50',1,strata);
-    face([outer[i],outer[j],rim[j],rim[i]],grass[i],'#8da97d',.8);
-    if(h>0)face([rim[i],rim[j],bottom[j],bottom[i]],banks[i],'#597a64',1.1);
+    face(wall,soil[i],'#477b59',1,strata);
+    face([outer[i],outer[j],rim[j],rim[i]],grass[i],'#71916a',.8);
+    if(h>0)face([rim[i],rim[j],bottom[j],bottom[i]],banks[i],'#6f8d63',1.1);
   }
-  face(bottom,'#629a8b','#527b6c',1);
-  if(h>0)face(water,'#54a9a6','#438e88',1.2);
+  face(bottom,'#76bbad','#377d72',1);
+  if(h>0)face(water,'url(#water)','#377d72',1.2);
   let detail='';
   if(h>0){
     // Reflexos na superfície da água.
     for(const [u,vv,len] of [[-.55,-.3,.30],[-.15,.1,.38],[.22,-.38,.28],[.35,.4,.23],[-.62,.45,.20]]){
       const x=(a+spread*.23)*u,y=(b+spread*.23)*vv,dx=(a+spread*.23)*len;
-      detail+=line([[x,y,waterZ+.00015],[x+dx*.5,y+.006,waterZ+.00015],[x+dx,y,waterZ+.00015]],'#c6eece',1.6,.8);
+      detail+=line([[x,y,waterZ+.00015],[x+dx*.5,y+.006,waterZ+.00015],[x+dx,y,waterZ+.00015]],'#d2f0dd',1.6,.8);
     }
   }
   // Os reflexos pertencem à superfície, para que as margens possam ocultá-los.
   if(detail&&faces.length){
-    const waterFace=faces.find(f=>f.html.includes('fill="#54a9a6"'));
+    const waterFace=faces.find(f=>f.html.includes('fill="url(#water)"'));
     if(waterFace)waterFace.html+=detail;
   }
   faces.sort((p,q)=>p.d-q.d);
-  const shadow='<ellipse cx="300" cy="253" rx="193" ry="24" fill="#517257" opacity=".10"/>';
+  const shadow='<ellipse cx="300" cy="253" rx="193" ry="24" fill="#477b59" opacity=".10"/>';
   sceneSvg.innerHTML=shadow+faces.map(f=>f.html).join('');
   $('sceneMeasures').textContent=fmt.format(v.length)+' × '+fmt.format(v.width)+' m · '+fmt.format(v.depth)+' m de profundidade';
 }
