@@ -48,41 +48,13 @@ dialog{border:1px solid var(--line);border-radius:18px;padding:24px;max-width: m
 @media(max-width:850px){.shell{display:block}aside{position:static;height:auto;padding:12px 18px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}.brand{padding:0}.brandmark{width:36px;height:36px;border-radius:10px}.brand small,.navlabel,.sidefoot{display:none}nav{display:flex;gap:3px}.navbtn{padding:9px;gap:6px;font-size:12px}.topbar{height:52px;margin-bottom:15px}main{padding:0 18px 28px}.layout{grid-template-columns:minmax(0,1.35fr) minmax(235px,.85fr)}}
 @media(max-width:650px){.layout{grid-template-columns:1fr}.hero{min-height:160px}.hero-copy{padding:20px;max-width:73%}.hero-art{width:35%;min-width:115px;opacity:.85}.hero p{font-size:13px}.hero .eyebrow{font-size:9px}.local{font-size:0}.local .dot{width:8px;height:8px}.navbtn span{display:none}.navbtn .icon{width:21px;height:21px}.brandname{font-size:21px}.fields{gap:12px 9px}.card,.summary{padding:18px}.totalnum{font-size:44px}.history-item{align-items:flex-start;flex-direction:column}}
 @media(max-width:380px){.fields{grid-template-columns:1fr 1fr}.half{grid-column:span 2}.hero-copy{max-width:78%}main{padding-left:12px;padding-right:12px}}
-/* Visualização tridimensional da lagoa */
-.scene3d{margin-top:18px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:var(--white)}
-.scene3d-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 13px;background:var(--white)}
-.scene3d-head h3{font-size:14px;display:flex;align-items:center;gap:7px}
-.scene3d-head .icon{width:17px;height:17px;color:var(--green)}
-.scene-reset{border:1px solid var(--line);background:white;color:var(--green);border-radius:8px;padding:5px 9px;font-size:11px;font-weight:650}
-.scene-reset:hover{background:var(--soft)}
-.scene-stage{position:relative;background:linear-gradient(135deg,var(--paper),var(--soft));cursor:grab;touch-action:pan-y;user-select:none;outline-offset:-3px}
-.scene-stage.dragging{cursor:grabbing}
-.scene-stage svg{width:100%;height:auto;aspect-ratio:2/1;display:block;overflow:hidden}
-.scene-foot{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 13px;color:var(--muted);font-size:11px}
-.scene-measures{color:var(--ink);font-weight:650}
-
-/* Controles de tempo da visualização */
-.sim-controls{border-top:1px solid var(--line);padding:13px;background:var(--white);display:grid;gap:10px}
-.sim-title{font-size:14px;font-weight:700;color:var(--ink)}
-.sim-settings{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.sim-settings input,.sim-settings select{height:36px;padding:6px 9px}
-.sim-timeline{display:flex;align-items:center;gap:12px}
-.sim-timeline button{white-space:nowrap;font-size:12px;padding:7px 10px;background:var(--soft)}
-.sim-timeline input{min-width:0;width:100%;accent-color:var(--green)}
-.sim-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.sim-stats>div{border-radius:8px;background:var(--paper);padding:8px;min-width:0}
-.sim-stats span,.sim-stats strong{display:block}
-.sim-stats span{font-size:10px;color:var(--muted)}
-.sim-stats strong{font-size:14px;color:var(--ink);overflow-wrap:anywhere}
-@media(max-width:380px){.sim-stats{grid-template-columns:1fr 1fr}.sim-settings{grid-template-columns:1fr}}
-
 /* Interface técnica */
 :root{--grid:#216c5520;--grid-major:#216c5526;--tech-muted:#486e60;--axis-x:#82904a;--axis-y:#278878;--axis-z:#176b56;--field-bg:#fbfdfb;--field-line:#cedbd2;--note-bg:#f0f6ef;--note-ink:#496454;--label-ink:#304b40;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
 body{background-image:radial-gradient(ellipse at 90% 0%,#dceee155,transparent 38%)}
 aside{background-color:var(--dark);background-image:linear-gradient(160deg,#ffffff08,transparent 35%),linear-gradient(90deg,#bce9a80a 1px,transparent 1px),linear-gradient(#bce9a80a 1px,transparent 1px);background-size:auto,24px 24px,24px 24px;border-right:1px solid #ffffff14}
 .brandmark{border:1px solid #e3ffd3;box-shadow:0 0 0 4px #bce9a815,0 0 22px #bce9a82b}
 .brandname{letter-spacing:-.07em}
-.navlabel,.sidefoot strong,.eyebrow,.step,.local,.tech-tag,.tech-caption,.hero-coord,.sim-title,.scene-grid-label,.sim-stats strong,.totalnum,.theme-toggle,.scene-measures{font-family:var(--mono)}
+.navlabel,.sidefoot strong,.eyebrow,.step,.local,.hero-coord,.totalnum,.theme-toggle{font-family:var(--mono)}
 .navlabel{letter-spacing:.12em}
 .navbtn{border:1px solid transparent;transition:background .15s,border-color .15s}
 .navbtn.active{border-color:#d4f6c2;box-shadow:0 0 17px #bce9a82a}
@@ -102,7 +74,7 @@ aside{background-color:var(--dark);background-image:linear-gradient(160deg,#ffff
 .hero p{color:#c4ddca}
 .hero .eyebrow{color:var(--accent);letter-spacing:.12em}
 .hero-art{z-index:1;opacity:1}
-.hero-art svg{filter:drop-shadow(0 5px 8px #08271d35)}
+
 .hero-coord{position:absolute;z-index:3;right:13px;top:10px;font-size:9px;letter-spacing:.12em;color:#d2efcf;pointer-events:none}
 .card{border-radius:15px;position:relative;box-shadow:0 3px 12px #173d2c0c}
 .card::before{content:"";position:absolute;top:-1px;left:23px;width:39px;height:2px;background:var(--green);opacity:.7}
@@ -118,28 +90,12 @@ label,.label{color:var(--label-ink)}
 .totalnum small{font-family:var(--mono);font-size:15px}
 .row strong{font-variant-numeric:tabular-nums}
 .bar{height:6px}
-.scene3d{border-radius:12px}
-.scene3d-head{border-bottom:1px solid var(--line)}
-.scene-head-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.tech-tag{border:1px solid var(--line);background:var(--soft);color:var(--green);border-radius:5px;font-size:9px;font-weight:700;letter-spacing:.04em;padding:2px 5px;white-space:nowrap}
-.scene-stage{background-color:var(--paper);background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),radial-gradient(ellipse at center,var(--white),var(--soft));background-size:100px 100px,100px 100px,20px 20px,20px 20px,auto}
-.scene-stage::after{content:"";position:absolute;inset:6px;pointer-events:none;background:linear-gradient(var(--green),var(--green)) left top/12px 1px no-repeat,linear-gradient(var(--green),var(--green)) left top/1px 12px no-repeat,linear-gradient(var(--green),var(--green)) right bottom/12px 1px no-repeat,linear-gradient(var(--green),var(--green)) right bottom/1px 12px no-repeat;opacity:.6}
-.scene-stage .axis-guide{position:absolute;width:49px;height:43px;left:10px;bottom:9px;pointer-events:none;overflow:visible}
-.axis-guide text{font-family:var(--mono);font-size:9px;font-weight:700}
-.scene-grid-label{position:absolute;right:12px;top:10px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--tech-muted);pointer-events:none}
-.scene-foot{border-top:1px solid var(--line)}
-.scene-measures{font-size:10px;letter-spacing:-.02em}
-.scene-reset{background:var(--white);border-radius:7px}
-.sim-title{color:var(--green);font-size:12px;letter-spacing:.07em;text-transform:uppercase}
-.sim-stats>div{border:1px solid var(--line);border-radius:8px}
-.sim-stats strong{font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:-.05em}
-.sim-timeline input[type=range]{height:22px;padding:0;border:0;background:transparent}
 .lightbtn,dialog{background:var(--white)}
 :root[data-theme=dark]{color-scheme:dark;--ink:#dcefe2;--muted:#a0b8aa;--green:#91d7b2;--dark:#103f35;--line:#315345;--paper:#10251f;--white:#19342a;--soft:#244637;--accent:#bce9a8;--shadow:0 3px 12px #0003;--grid:#a5e7bd13;--grid-major:#a5e7bd22;--tech-muted:#a5c9b1;--field-bg:#132c23;--field-line:#365848;--note-bg:#203e31;--note-ink:#bad4c2;--label-ink:#c2dcca;--axis-x:#cad88b;--axis-y:#83d6bb;--axis-z:#bce9a8}
 :root[data-theme=dark] body{background-image:radial-gradient(ellipse at 90% 0%,#29604733,transparent 38%)}
 :root[data-theme=dark] aside{background-color:#0b2b22}
 :root[data-theme=dark] .hero{border-color:#397158}
-:root[data-theme=dark] .lightbtn:hover,:root[data-theme=dark] .scene-reset:hover{background:var(--soft)}
+:root[data-theme=dark] .lightbtn:hover{background:var(--soft)}
 :root[data-theme=dark] .primary{color:#183d2a}
 :root[data-theme=dark] input::placeholder{color:#91ab9a}
 @media(max-width:650px){
@@ -147,7 +103,7 @@ label,.label{color:var(--label-ink)}
  .hero{min-height:170px}.hero-coord{display:none}.hero-art{opacity:.85}
  .card::before{left:18px}.totalnum{font-size:42px}
 }
-@media(max-width:380px){.crumb{font-size:11px;gap:4px}.crumb .icon:first-child{display:none}.theme-toggle{font-size:9px}.scene-head-title{gap:4px}}
+@media(max-width:380px){.crumb{font-size:11px;gap:4px}.crumb .icon:first-child{display:none}.theme-toggle{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 
 </style>
@@ -181,24 +137,21 @@ label,.label{color:var(--label-ink)}
 <section id="calcView">
 <div class="hero">
  <div class="hero-copy"><div class="eyebrow"><svg class="icon"><use href="#i-layers"/></svg> Planejamento de materiais</div><h1>Calculadora de lagoas</h1><p>Informe as medidas e estime a área de revestimento para gerar sua planilha.</p></div>
- <span class="hero-coord" aria-hidden="true">VISTA ISOMÉTRICA</span>
+ <span class="hero-coord" aria-hidden="true">PLANTA 2D</span>
  <div class="hero-art" aria-hidden="true">
  <svg viewBox="0 0 360 196" preserveAspectRatio="xMidYMid slice">
- <defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M20 0H0V20" fill="none" stroke="#79a88b" stroke-width=".6" opacity=".4"/></pattern><linearGradient id="water" x2=".8" y2="1"><stop stop-color="#76bbad"/><stop offset="1" stop-color="#368e86"/></linearGradient></defs>
- <rect width="360" height="196" fill="url(#grid)"/>
- <g fill="none" stroke="#76a88a" stroke-width="1" opacity=".37">
- <path d="M190 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M211 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M232 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M253 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M274 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M295 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88M316 -10c-28 32 40 31 13 60s-11 48 24 59 39 44 20 88"/>
+ <defs><pattern id="planGrid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#bce9a8" stroke-width=".6" opacity=".35"/></pattern><linearGradient id="planWater" x2="1" y2="1"><stop stop-color="#76bbad"/><stop offset="1" stop-color="#368e86"/></linearGradient></defs>
+ <rect width="360" height="196" fill="url(#planGrid)"/>
+ <g fill="none" stroke="#a5d4ac" stroke-width="1" opacity=".48">
+ <path d="M5 28h350M5 168h350M24 14v168M336 14v168" stroke-dasharray="3 5"/>
+ <path d="M42 35v-7m0 3h276m0-3v7M30 48h-7m3 0v103m-3 0h7"/>
  </g>
- <g stroke-linejoin="round">
- <path d="m24 105 141-74 169 65-143 77z" fill="#83ad88" stroke="#477b59" stroke-width="1.4"/>
- <path d="m24 105 167 68v13L24 118z" fill="#719575" stroke="#477b59"/>
- <path d="m191 173 143-77v13l-143 77z" fill="#5f866b" stroke="#477b59"/>
- <path d="m42 103 124-63 149 57-125 66z" fill="#d4d7a1" stroke="#71916a" stroke-width="1.3"/>
- <path d="m52 104 115-58 137 52-114 60z" fill="#9aab76" stroke="#6f8d63"/>
- <path d="m73 106 95-49 114 43-94 50z" fill="url(#water)" stroke="#377d72" stroke-width="1.4"/>
- <g fill="none" stroke="#d2f0dd" stroke-width="1.2" opacity=".85"><path d="m107 106 25-13m-5 20 33-17m-11 25 35-18m-7 26 24-12m-24-42 21 8m11 9 23 9"/></g>
- </g>
- <g fill="none" stroke="#477b59" stroke-width="1" stroke-dasharray="3 3"><path d="m30 130 154 63m16 0 137-73"/></g>
+ <rect x="42" y="43" width="276" height="113" rx="4" fill="#83ad88" stroke="#bce9a8" stroke-width="1.4"/>
+ <rect x="51" y="51" width="258" height="97" rx="3" fill="#d4d7a1" stroke="#71916a"/>
+ <rect x="60" y="59" width="240" height="81" rx="3" fill="#9aab76" stroke="#6f8d63"/>
+ <rect x="69" y="67" width="222" height="65" rx="3" fill="url(#planWater)" stroke="#d2f0dd" stroke-width="1.1"/>
+ <g fill="none" stroke="#d2f0dd" stroke-width="1.1" stroke-linecap="round" opacity=".85"><path d="M99 88h34m-15 9h45m22-13h28m-8 23h41m-98 10h26"/></g>
+ <g stroke="#d2f0dd" stroke-width="1.1" opacity=".75"><path d="M42 43h10M42 43v10m276-10h-10m10 0v10M42 156h10m-10 0v-10m276 10h-10m10 0v-10"/></g>
  </svg></div>
 </div>
 <div class="layout">
@@ -213,31 +166,6 @@ label,.label{color:var(--label-ink)}
  <div class="field full"><label for="slope">Talude lateral (horizontal / vertical)</label><div class="inputwrap"><input id="slope" type="number" min="0" step="any" value="1.5" required><span class="unit">: 1</span></div><p class="hint">Exemplo: 1,5 significa 1,5 m na horizontal para cada 1 m de profundidade.</p></div>
  </div>
  <div class="inline-note"><svg class="icon"><use href="#i-info"/></svg><span>Meça comprimento e largura no fundo da lagoa. O cálculo considera o mesmo talude nos quatro lados.</span></div>
- <div class="scene3d">
-  <div class="scene3d-head"><div class="scene-head-title"><h3><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Visualização da lagoa</h3><span class="tech-tag">3D + TEMPO</span></div><button class="scene-reset" id="sceneReset" type="button">Restaurar vista</button></div>
-  <div class="scene-stage" id="sceneStage" tabindex="0" role="group" aria-label="Vista 3D da lagoa. Arraste ou use as setas para girar.">
-   <svg id="sceneSvg" viewBox="0 0 600 300" role="img" aria-label="Modelo tridimensional ilustrativo da lagoa"></svg>
-   <span class="scene-grid-label" aria-hidden="true">VISTA 3D</span>
-   <svg class="axis-guide" id="axisGuide" viewBox="0 0 66 58" aria-hidden="true"></svg>
-  </div>
-  <div class="scene-foot"><span id="sceneMeasures" class="scene-measures"></span><span>Arraste para girar</span></div>
-  <div class="sim-controls">
-   <div class="sim-title">Simulação 4D</div>
-   <div class="sim-settings">
-    <div class="field"><label for="sceneMode">Movimento</label><select id="sceneMode"><option value="fill">Encher</option><option value="drain">Esvaziar</option></select></div>
-    <div class="field"><label for="sceneDuration">Duração simulada (h)</label><input id="sceneDuration" type="number" min="0.01" max="100000" step="any" value="24"></div>
-   </div>
-   <div class="sim-timeline"><button type="button" class="scene-reset" id="scenePlay">▶ Reproduzir</button><input id="sceneProgress" type="range" min="0" max="1000" step="1" value="550" aria-label="Avanço da simulação"></div>
-   <div class="sim-stats">
-    <div><span>Tempo decorrido</span><strong id="simTime">—</strong></div>
-    <div><span>Nível da água</span><strong id="simLevel">—</strong></div>
-    <div><span>Volume de água</span><strong id="simVolume">—</strong></div>
-   </div>
-   <p class="hint" id="simCapacity"></p>
-   <p class="hint">O nível varia linearmente com o tempo nesta simulação ilustrativa.</p>
-  </div>
-
- </div>
 
 </section>
 <section class="card">
@@ -306,7 +234,7 @@ function read() {
     const el=$(id);
     return [id,el.type==='checkbox'?el.checked:numeric.includes(id)?(el.value.trim()===''?null:Number(el.value)):el.value.trim()];
   }));
-  data.sim=simSnapshot();return data;
+  return data;
 }
 function calculate(v) {
   const required=['length','width','depth','slope','reserve',...(v.anchor?['trenchWidth','trenchDepth']:[])];
@@ -326,7 +254,6 @@ function calculate(v) {
 let current=null;
 function update(){
   const v=read(), c=calculate(v); current=c;
-  drawLagoa3D(v,c);
   $('anchorFields').hidden=!v.anchor; $('geoFields').hidden=!v.geo;
   $('trenchWidth').disabled=$('trenchDepth').disabled=!v.anchor; $('geoPrice').disabled=!v.geo;
   $('error').hidden=!!c; ['exportBtn','shareBtn','saveBtn'].forEach(id=>$(id).disabled=!c);
@@ -346,7 +273,7 @@ function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTime
 const storageKey='lagoacalc-projects-v1';
 function getHistory(){try{const x=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(x)?x:[];}catch{return [];}}
 function putHistory(x){try{localStorage.setItem(storageKey,JSON.stringify(x));return true;}catch{toast('Não foi possível salvar neste navegador.');return false;}}
-function setValues(v){for(const id of ids){if(!(id in v))continue; if($(id).type==='checkbox')$(id).checked=!!v[id];else $(id).value=v[id]??'';}restoreSimulation(v.sim);update();}
+function setValues(v){for(const id of ids){if(!(id in v))continue; if($(id).type==='checkbox')$(id).checked=!!v[id];else $(id).value=v[id]??'';}update();}
 function view(which){
   $('calcView').hidden=which!=='calc';$('historyView').hidden=which!=='history';
   $('navCalc').classList.toggle('active',which==='calc');$('navHistory').classList.toggle('active',which==='history');
@@ -400,7 +327,6 @@ function zip(files){
 }
 function workbook(v,c){
   // Column B holds inputs and formulas. Formula values are cached for spreadsheet viewers.
-  const sim=v.sim||{mode:'fill',progress:.55,duration:24}, sm=simMetrics(v,sim);
   const rows=[
     ['LagoaCalc — Estimativa de revestimento',null,'head'],
     ['Projeto',v.project||'Projeto sem nome'],
@@ -431,18 +357,7 @@ function workbook(v,c){
     ['Custo geotêxtil (R$)',c.geoCost,'cash','IF(AND(B14="Sim",ISNUMBER(B16)),B25*B16,"")'],
     ['Custo dos materiais informados (R$)',c.cost,'cash','IF(COUNT(B26:B27)=0,"",SUM(B26:B27))'],
     ['Estimativa geométrica para lagoa retangular com taludes iguais.',null],
-    ['Vala aproximada sem correção dos cantos. Confira o projeto técnico.',null],
-    ['SIMULAÇÃO 4D',null,'head'],
-    ['Duração simulada (h)',sim.duration,'num'],
-    ['Movimento',sim.mode==='fill'?'Encher':'Esvaziar'],
-    ['Progresso (%)',sim.progress,'pct'],
-    ['Tempo decorrido (h)',sm.time,'num','B32*B34'],
-    ['Nível da água (m)',sm.level,'num','B8*IF(B33="Encher",B34,1-B34)'],
-    ['Superfície da água (m²)',sm.surface,'num','B6*B7+2*B9*(B6+B7)*B36+4*B9^2*B36^2'],
-    ['Volume de água (m³)',sm.volume,'num','B6*B7*B36+B9*(B6+B7)*B36^2+4/3*B9^2*B36^3'],
-    ['Capacidade estimada (m³)',sm.capacity,'num','B6*B7*B8+B9*(B6+B7)*B8^2+4/3*B9^2*B8^3'],
-    ['O nível varia linearmente com o tempo nesta simulação ilustrativa.',null],
-    ['',null]
+    ['Vala aproximada sem correção dos cantos. Confira o projeto técnico.',null]
   ];
   const cell=(col,r,val,style,formula)=>{
     const ref=col+r, s=style?' s="'+style+'"':'';
@@ -451,17 +366,7 @@ function workbook(v,c){
     if(typeof val==='number')return '<c r="'+ref+'"'+s+'><v>'+val+'</v></c>';
     return '<c r="'+ref+'" t="inlineStr"'+s+'><is><t xml:space="preserve">'+esc(val)+'</t></is></c>';
   };
-  let sheet=rows.map(([a,b,t,f],i)=>'<row r="'+(i+1)+'">'+cell('A',i+1,a,t==='head'?1:0)+cell('B',i+1,b,t==='head'?1:t==='cash'?3:t==='num'?2:t==='pct'?4:0,f)+'</row>').join('');
-  const headerRow=rows.length+1;
-  sheet+='<row r="'+headerRow+'">'+['Progresso','Tempo (h)','Nível (m)','Superfície (m²)','Volume (m³)'].map((v,i)=>cell('ABCDE'[i],headerRow,v,1)).join('')+'</row>';
-  for(const [i,fraction] of [0,.25,.5,.75,1].entries()){
-    const r=headerRow+1+i, level=v.depth*(sim.mode==='fill'?fraction:1-fraction);
-    sheet+='<row r="'+r+'">'+cell('A',r,fraction,4)+
-      cell('B',r,sim.duration*fraction,2,'B32*A'+r)+
-      cell('C',r,level,2,'B8*IF(B33="Encher",A'+r+',1-A'+r+')')+
-      cell('D',r,waterSurface(v,level),2,'B6*B7+2*B9*(B6+B7)*C'+r+'+4*B9^2*C'+r+'^2')+
-      cell('E',r,waterVolume(v,level),2,'B6*B7*C'+r+'+B9*(B6+B7)*C'+r+'^2+4/3*B9^2*C'+r+'^3')+'</row>';
-  }
+  const sheet=rows.map(([a,b,t,f],i)=>'<row r="'+(i+1)+'">'+cell('A',i+1,a,t==='head'?1:0)+cell('B',i+1,b,t==='head'?1:t==='cash'?3:t==='num'?2:0,f)+'</row>').join('');
   const pro='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
   const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
   const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
@@ -471,8 +376,8 @@ function workbook(v,c){
     '_rels/.rels':pro+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>',
     'xl/workbook.xml':pro+'<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets><sheet name="Estimativa" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>',
     'xl/_rels/workbook.xml.rels':pro+'<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="'+rel+'/styles" Target="styles.xml"/></Relationships>',
-    'xl/worksheets/sheet1.xml':pro+'<worksheet xmlns="'+ns+'"><cols><col min="1" max="1" width="54" customWidth="1"/><col min="2" max="2" width="26" customWidth="1"/><col min="3" max="5" width="22" customWidth="1"/></cols><sheetData>'+sheet+'</sheetData></worksheet>',
-    'xl/styles.xml':pro+'<styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="&quot;R$&quot; #,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF103F35"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="5"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
+    'xl/worksheets/sheet1.xml':pro+'<worksheet xmlns="'+ns+'"><cols><col min="1" max="1" width="54" customWidth="1"/><col min="2" max="2" width="26" customWidth="1"/></cols><sheetData>'+sheet+'</sheetData></worksheet>',
+    'xl/styles.xml':pro+'<styleSheet xmlns="'+ns+'"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00"/><numFmt numFmtId="165" formatCode="&quot;R$&quot; #,##0.00"/></numFmts><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><color rgb="FFFFFFFF"/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF103F35"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="4"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/><xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'
   });
 }
 function fileName(v){return 'LagoaCalc-'+(v.project||'projeto').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-').slice(0,70)+'.xlsx';}
@@ -485,183 +390,6 @@ $('shareBtn').onclick=async()=>{
     try{await navigator.share({files:[file],title:v.project||'Planilha de lagoa'});}catch(e){if(e.name!=='AbortError'){download(blob,file.name);toast('Planilha baixada para compartilhar.');}}
   }else{download(blob,file.name);toast('Planilha baixada. Você pode enviá-la como arquivo.');}
 };
-// Vista ortográfica interativa. As medidas e fórmulas da calculadora permanecem independentes.
-const sceneStage=$('sceneStage'), sceneSvg=$('sceneSvg');
-const sceneDefault={yaw:0.56,elevation:0.72};
-let sceneYaw=sceneDefault.yaw, sceneElevation=sceneDefault.elevation, sceneDrag=null;
-// Simulação ilustrativa no tempo. A altura varia linearmente durante o ciclo.
-const sceneSim={mode:'fill',progress:.55,duration:24,playing:false,frame:0,last:0};
-function simSnapshot(){return {mode:sceneSim.mode,progress:sceneSim.progress,duration:sceneSim.duration};}
-function waterVolume(v,z){
-  const n=v.length*v.width*z+v.slope*(v.length+v.width)*z*z+(4/3)*v.slope*v.slope*z*z*z;
-  return Number.isFinite(n)?n:null;
-}
-function waterSurface(v,z){
-  const n=(v.length+2*v.slope*z)*(v.width+2*v.slope*z);
-  return Number.isFinite(n)?n:null;
-}
-function simMetrics(v,sim){
-  const level=v.depth*(sim.mode==='fill'?sim.progress:1-sim.progress);
-  return {level,time:sim.duration*sim.progress,volume:waterVolume(v,level),capacity:waterVolume(v,v.depth),surface:waterSurface(v,level)};
-}
-function restoreSimulation(saved){
-  pauseSimulation();
-  if(!saved)return;
-  sceneSim.mode=saved.mode==='drain'?'drain':'fill';
-  sceneSim.progress=Number.isFinite(saved.progress)?Math.max(0,Math.min(1,saved.progress)):.55;
-  sceneSim.duration=Number.isFinite(saved.duration)&&saved.duration>=.01&&saved.duration<=100000?saved.duration:24;
-  $('sceneMode').value=sceneSim.mode;$('sceneDuration').value=sceneSim.duration;
-}
-function updateSimReadout(v,c){
-  const sim=v.sim||simSnapshot(),m=c?simMetrics(v,sim):null;
-  $('sceneProgress').value=Math.round(sim.progress*1000);
-  $('sceneProgress').setAttribute('aria-valuetext',fmt.format(sim.progress*100)+'%');
-  $('simTime').textContent=m?fmt.format(m.time)+' h':'—';
-  $('simLevel').textContent=m?fmt.format(m.level)+' m':'—';
-  $('simVolume').textContent=m&&m.volume!==null?fmt.format(m.volume)+' m³':'—';
-  $('simCapacity').textContent=m&&m.capacity!==null?'Capacidade estimada da lagoa: '+fmt.format(m.capacity)+' m³.':'';
-  $('scenePlay').disabled=!c;$('sceneProgress').disabled=!c;
-  if(!c&&sceneSim.playing)pauseSimulation();
-}
-function pauseSimulation(){
-  sceneSim.playing=false;cancelAnimationFrame(sceneSim.frame);sceneSim.frame=0;sceneSim.last=0;
-  $('scenePlay').textContent='▶ Reproduzir';
-}
-function tickSimulation(now){
-  if(!sceneSim.playing)return;
-  if(sceneSim.last){
-    sceneSim.progress=Math.min(1,sceneSim.progress+Math.min(now-sceneSim.last,100)/12000);
-  }
-  sceneSim.last=now;redrawScene();
-  if(sceneSim.progress>=1){pauseSimulation();return;}
-  sceneSim.frame=requestAnimationFrame(tickSimulation);
-}
-$('scenePlay').addEventListener('click',()=>{
-  if(sceneSim.playing){pauseSimulation();return;}
-  if(!calculate(read()))return;
-  if(sceneSim.progress>=1)sceneSim.progress=0;
-  sceneSim.playing=true;sceneSim.last=0;$('scenePlay').textContent='Ⅱ Pausar';
-  sceneSim.frame=requestAnimationFrame(tickSimulation);
-});
-$('sceneMode').addEventListener('change',()=>{
-  pauseSimulation();sceneSim.mode=$('sceneMode').value==='drain'?'drain':'fill';sceneSim.progress=0;redrawScene();
-});
-$('sceneProgress').addEventListener('input',()=>{
-  pauseSimulation();sceneSim.progress=Number($('sceneProgress').value)/1000;redrawScene();
-});
-$('sceneDuration').addEventListener('input',()=>{
-  const n=Number($('sceneDuration').value);
-  if(n>=.01&&n<=100000&&Number.isFinite(n)){sceneSim.duration=n;redrawScene();}
-  else pauseSimulation();
-});
-$('sceneDuration').addEventListener('change',()=>{
-  $('sceneDuration').value=sceneSim.duration;redrawScene();
-});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseSimulation();});
-
-function drawLagoa3D(v,c){
-  updateSimReadout(v,c);
-  if(!c){
-    $('axisGuide').innerHTML='';
-    sceneSvg.innerHTML='<text x="300" y="150" text-anchor="middle" fill="#426555" font-size="15">Informe medidas válidas para visualizar.</text>';
-    $('sceneMeasures').textContent='';return;
-  }
-  // Coordenadas proporcionais às medidas reais, normalizadas para manter a projeção estável.
-  const scale=Math.max(c.topL,c.topW,v.depth,0.001);
-  const a=v.length/(2*scale),b=v.width/(2*scale),h=v.depth/scale,spread=v.slope*h;
-  const ta=a+spread,tb=b+spread,margin=0.11,drop=0.072;
-  const rect=(x,y,z)=>[[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
-  const bottom=rect(a,b,0),rim=rect(ta,tb,h),outer=rect(ta+margin,tb+margin,h),lower=rect(ta+margin,tb+margin,-drop);
-  const level=v.sim.mode==='fill'?v.sim.progress:1-v.sim.progress;
-  const waterZ=h*level, water=rect(a+spread*level,b+spread*level,waterZ);
-  const sy=Math.sin(sceneYaw),cy=Math.cos(sceneYaw),se=Math.sin(sceneElevation),ce=Math.cos(sceneElevation);
-  const project3=([x,y,z])=>[x*cy-y*sy,(x*sy+y*cy)*se-z*ce];
-  // Eixos da vista, projetados com a mesma rotação do modelo.
-  const axes=[['X',cy,sy*se,'var(--axis-x)'],['Y',-sy,cy*se,'var(--axis-y)'],['Z',0,-ce,'var(--axis-z)']];
-  $('axisGuide').innerHTML=axes.map(([name,dx,dy,color])=>{
-    const x=29+dx*18,y=34+dy*18;
-    return '<path d="M29 34L'+x.toFixed(1)+' '+y.toFixed(1)+'" stroke="'+color+'" stroke-width="1.7" stroke-linecap="round"/><text x="'+(x+dx*5-3).toFixed(1)+'" y="'+(y+dy*5+3).toFixed(1)+'" fill="'+color+'">'+name+'</text>';
-  }).join('')+'<circle cx="29" cy="34" r="2" fill="var(--green)"/>';
-  const depth=([x,y,z])=>(x*sy+y*cy)*ce+z*se;
-  const camera=[sy*ce,cy*ce,se];
-  const sub3=(p,q)=>p.map((n,i)=>n-q[i]);
-  const cross=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]];
-  const facing=pts=>{const n=cross(sub3(pts[1],pts[0]),sub3(pts[2],pts[0]));return n.reduce((s,x,i)=>s+x*camera[i],0)>1e-10;};
-  const bounds=[...outer,...lower].map(project3);
-  const minX=Math.min(...bounds.map(p=>p[0])),maxX=Math.max(...bounds.map(p=>p[0]));
-  const minY=Math.min(...bounds.map(p=>p[1])),maxY=Math.max(...bounds.map(p=>p[1]));
-  const k=Math.min(548/Math.max(maxX-minX,1e-6),256/Math.max(maxY-minY,1e-6));
-  const ox=300-(minX+maxX)*k/2,oy=146-(minY+maxY)*k/2;
-  const point=p=>{const [x,y]=project3(p);return [ox+x*k,oy+y*k];};
-  const pair=p=>point(p).map(n=>n.toFixed(2)).join(',');
-  const poly=(p,fill,stroke='#477b59',sw=1,extra='')=>'<polygon points="'+p.map(pair).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'" stroke-linejoin="round" '+extra+'/>';
-  const line=(p,color,width,opacity=1)=>'<polyline points="'+p.map(pair).join(' ')+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-opacity="'+opacity+'" stroke-linecap="round" stroke-linejoin="round"/>';
-  const faces=[];
-  function face(p,fill,stroke,sw=1,detail=''){
-    if(facing(p))faces.push({d:p.reduce((s,q)=>s+depth(q),0)/p.length,html:poly(p,fill,stroke,sw)+detail});
-  }
-  const soil=['#719575','#5f866b','#719575','#83ad88'];
-  const grass=['#83ad88','#719575','#83ad88','#719575'];
-  const banks=['#9aab76','#71916a','#9aab76','#71916a'];
-  for(let i=0;i<4;i++){
-    const j=(i+1)%4, wall=[outer[i],lower[i],lower[j],outer[j]];
-    let strata='';
-    for(const f of [.40,.72]){
-      const mix=(p,q)=>p.map((n,t)=>n+(q[t]-n)*f);
-      strata+=line([mix(outer[i],lower[i]),mix(outer[j],lower[j])],'#477b59',.9,.42);
-    }
-    face(wall,soil[i],'#477b59',1,strata);
-    face([outer[i],outer[j],rim[j],rim[i]],grass[i],'#71916a',.8);
-    if(h>0)face([rim[i],rim[j],bottom[j],bottom[i]],banks[i],'#6f8d63',1.1);
-  }
-  face(bottom,'#9aab76','#6f8d63',1);
-  if(waterZ>0)face(water,'url(#water)','#377d72',1.2);
-  let detail='';
-  if(waterZ>0){
-    // Reflexos na superfície da água.
-    for(const [u,vv,len] of [[-.55,-.3,.30],[-.15,.1,.38],[.22,-.38,.28],[.35,.4,.23],[-.62,.45,.20]]){
-      const x=(a+spread*level)*u,y=(b+spread*level)*vv,dx=(a+spread*level)*len;
-      detail+=line([[x,y,waterZ+.00015],[x+dx*.5,y+(b+spread*level)*.025,waterZ+.00015],[x+dx,y,waterZ+.00015]],'#d2f0dd',1.6,.8);
-    }
-  }
-  // Os reflexos pertencem à superfície, para que as margens possam ocultá-los.
-  if(detail&&faces.length){
-    const waterFace=faces.find(f=>f.html.includes('fill="url(#water)"'));
-    if(waterFace)waterFace.html+=detail;
-  }
-  faces.sort((p,q)=>p.d-q.d);
-  const shadow='<ellipse cx="300" cy="253" rx="193" ry="24" fill="#477b59" opacity=".10"/>';
-  sceneSvg.innerHTML=shadow+faces.map(f=>f.html).join('');
-  $('sceneMeasures').textContent=fmt.format(v.length)+' × '+fmt.format(v.width)+' m · '+fmt.format(v.depth)+' m de profundidade';
-}
-function redrawScene(){const v=read();drawLagoa3D(v,calculate(v));}
-function resetScene(){sceneYaw=sceneDefault.yaw;sceneElevation=sceneDefault.elevation;redrawScene();}
-$('sceneReset').addEventListener('click',resetScene);
-sceneStage.addEventListener('pointerdown',e=>{
-  if(e.button!==0)return;
-  sceneDrag={id:e.pointerId,x:e.clientX,y:e.clientY};sceneStage.setPointerCapture(e.pointerId);sceneStage.classList.add('dragging');
-});
-sceneStage.addEventListener('pointermove',e=>{
-  if(!sceneDrag||sceneDrag.id!==e.pointerId)return;
-  sceneYaw+=(e.clientX-sceneDrag.x)*.009;
-  if(e.pointerType==='mouse'||e.pointerType==='pen')sceneElevation=Math.max(.28,Math.min(1.35,sceneElevation+(e.clientY-sceneDrag.y)*.006));
-  sceneDrag.x=e.clientX;sceneDrag.y=e.clientY;redrawScene();
-});
-function endSceneDrag(){sceneDrag=null;sceneStage.classList.remove('dragging');}
-sceneStage.addEventListener('pointerup',endSceneDrag);
-sceneStage.addEventListener('pointercancel',endSceneDrag);
-sceneStage.addEventListener('lostpointercapture',endSceneDrag);
-sceneStage.addEventListener('keydown',e=>{
-  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;
-  e.preventDefault();
-  if(e.key==='Home'){resetScene();return;}
-  if(e.key==='ArrowLeft')sceneYaw-=.15;
-  if(e.key==='ArrowRight')sceneYaw+=.15;
-  if(e.key==='ArrowUp')sceneElevation=Math.min(1.35,sceneElevation+.10);
-  if(e.key==='ArrowDown')sceneElevation=Math.max(.28,sceneElevation-.10);
-  redrawScene();
-});
-
 // Preferência visual salva neste navegador.
 function syncTheme(){
   const dark=document.documentElement.dataset.theme==='dark';
